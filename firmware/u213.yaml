@@ -1,0 +1,39 @@
+substitutions:
+  bridge_name: u213-serial-bridge
+  bridge_port: "8899"
+  serial_type: ch340
+  serial_baud: "9600"
+  serial_data_bits: "8"
+  serial_parity: NONE
+  serial_stop_bits: "1"
+
+esp32:
+  variant: ESP32P4
+  engineering_sample: true
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+
+ethernet:
+  type: IP101
+  mdc_pin: GPIO31
+  mdio_pin: GPIO52
+  phy_addr: 1
+  power_pin: GPIO51
+  clk:
+    pin: GPIO50
+    mode: CLK_EXT_IN
+
+usb_host:
+
+usb_uart:
+  - type: ${serial_type}
+    channels:
+      - id: bridge_serial
+        baud_rate: ${serial_baud}
+        data_bits: ${serial_data_bits}
+        parity: ${serial_parity}
+        stop_bits: ${serial_stop_bits}
