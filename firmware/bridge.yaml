@@ -1,0 +1,17 @@
+substitutions:
+  # Replace at build time with the client's IPv4 address.
+  collector_ip: "192.0.2.1"
+
+esphome:
+  name: ${bridge_name}
+  min_version: 2026.11.1
+
+packages:
+  hardware: !include u213.yaml
+
+uart_tcp:
+  - uart_id: bridge_serial
+    role: server
+    port: ${bridge_port}
+    allowed_ips:
+      - ${collector_ip}

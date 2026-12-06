@@ -1,0 +1,26 @@
+substitutions:
+  ntp_server: "192.0.2.1"
+
+esphome:
+  name: ${bridge_name}
+  min_version: 2026.11.1
+  includes:
+    - credentials.h
+
+packages:
+  hardware: !include u213.yaml
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [serial_tls]
+
+time:
+  - platform: sntp
+    timezone: UTC
+    servers: ["${ntp_server}"]
+
+serial_tls:
+  uart_id: bridge_serial
+  port: ${bridge_port}
