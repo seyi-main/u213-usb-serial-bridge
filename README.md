@@ -65,3 +65,26 @@ Compiled firmware can embed a private key.
 - [M5Stack hardware and download mode](https://docs.m5stack.com/en/unit/Unit_PoE-P4)
 - [ESPHome USB UART](https://esphome.io/components/usb_uart/)
 - [ESPHome UART TCP](https://esphome.io/components/uart_tcp/)
+
+## License
+
+The project's original code is licensed under the GNU General Public
+License, version 3 only (`GPL-3.0-only`). See [LICENSE](LICENSE).
+
+## Third-party software
+
+- **ESPHome** provides the build tools and firmware runtime. The C++
+  runtime is GPLv3 and the Python tooling is MIT-licensed.
+  [ESPHome 2026.11.1 license](https://github.com/esphome/esphome/blob/2026.11.1/LICENSE)
+- **ESP-IDF** provides the ESP32-P4 platform, networking and TLS APIs.
+  Espressif's original source uses Apache 2.0. Bundled libraries have
+  their own terms. [ESP-IDF license information](https://docs.espressif.com/projects/esp-idf/en/latest/esp32p4/COPYRIGHT.html)
+- **Network UPS Tools (NUT)** is installed separately for the Atlantis
+  S1200 example. The example runs the installed NUT driver, server and
+  logging tools. [NUT 2.8.5 licensing](https://github.com/networkupstools/nut/blob/v2.8.5/COPYING)
+- The Python clients use the Python standard library. The Swift relay
+  uses macOS system frameworks, including Security, Network and CryptoKit.
+
+Distribute firmware binaries with the corresponding source for that
+build, including its configuration and build scripts, and preserve the
+applicable third-party license and copyright notices.
